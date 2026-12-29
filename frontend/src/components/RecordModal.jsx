@@ -68,7 +68,11 @@ export default function RecordModal({
     const ctrl = new AbortController()
 
     locationsApi.getStates(ctrl.signal)
-      .then(setStates)
+      .then(values => {
+        if (!ctrl.signal.aborted) {
+          setStates(values)
+        }
+      })
       .catch(e => {
         if (!ctrl.signal.aborted) {
           setLocationError(e.message)
@@ -160,6 +164,7 @@ export default function RecordModal({
   const textField = (key, label, options = {}) => (
     <label className="form-field">
       {label}
+
       <input
         className="input"
         required
@@ -173,6 +178,7 @@ export default function RecordModal({
   const selectField = (key, label, values, options = {}) => (
     <label className="form-field">
       {label}
+
       <select
         className="input"
         required
@@ -185,7 +191,9 @@ export default function RecordModal({
         </option>
 
         {values.map(v => (
-          <option key={v} value={v}>{v}</option>
+          <option key={v} value={v}>
+            {v}
+          </option>
         ))}
       </select>
     </label>
@@ -202,6 +210,7 @@ export default function RecordModal({
       }}
     >
       <header className="modal-header">
+
         <div>
           <h2 id="modal-title">
             {donor
@@ -223,6 +232,7 @@ export default function RecordModal({
         >
           <X size={20} />
         </button>
+
       </header>
 
       {completed ? (
@@ -230,7 +240,10 @@ export default function RecordModal({
           <div
             className="modal-body"
             role="status"
-            style={{ textAlign: 'center', padding: '32px' }}
+            style={{
+              textAlign: 'center',
+              padding: '32px'
+            }}
           >
             <CheckCircle
               size={56}
@@ -243,7 +256,9 @@ export default function RecordModal({
             <h2>Simulation successful</h2>
 
             <p className="text-muted">
-              The {donor ? 'donor registration' : 'blood request'}
+              The {donor
+                ? 'donor registration'
+                : 'blood request'}
               {' '}workflow has been completed.
             </p>
 
@@ -259,7 +274,9 @@ export default function RecordModal({
 
               <p>
                 <strong>Name:</strong>
-                {' '}{donor ? form.name : form.requesterName}
+                {' '}{donor
+                  ? form.name
+                  : form.requesterName}
               </p>
 
               <p>
@@ -281,8 +298,63 @@ export default function RecordModal({
 
                   <p>
                     <strong>Demo availability:</strong>
-                    {' '}{form.available ? 'Available' : 'Unavailable'}
+                    {' '}{form.available
+                      ? 'Available'
+                      : 'Unavailable'}
                   </p>
+
+                  <div
+                    style={{
+                      borderTop: '1px solid var(--border)',
+                      marginTop: '20px',
+                      paddingTop: '20px'
+                    }}
+                  >
+                    <h3>Basic health screening</h3>
+
+                    {screening.consentToShare ? (
+                      <>
+                        {screeningFields.map(([key, label]) => (
+                          <div
+                            key={key}
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              gap: '12px',
+                              padding: '10px 0',
+                              borderBottom:
+                                '1px solid var(--border)'
+                            }}
+                          >
+                            <span>{label}</span>
+
+                            <strong>
+                              {screening[key] === null
+                                ? 'Not disclosed'
+                                : screening[key]
+                                  ? 'Yes'
+                                  : 'No'}
+                            </strong>
+                          </div>
+                        ))}
+
+                        <p
+                          className="text-muted"
+                          style={{ marginTop: '16px' }}
+                        >
+                          Fictional screening responses only.
+                          No medical eligibility assessment
+                          has been performed.
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-muted">
+                        Optional screening information
+                        was not included.
+                      </p>
+                    )}
+                  </div>
                 </>
               ) : (
                 <>
@@ -304,7 +376,10 @@ export default function RecordModal({
               )}
             </div>
 
-            <div className="notice" style={{ marginTop: '20px' }}>
+            <div
+              className="notice"
+              style={{ marginTop: '20px' }}
+            >
               This is a temporary academic simulation.
               No database record was created and no
               real donation or request was initiated.
@@ -322,12 +397,17 @@ export default function RecordModal({
         </>
       ) : (
         <form onSubmit={submit}>
+
           <div className="modal-body">
 
             {simulation && (
-              <div className="notice" style={{ marginBottom: '16px' }}>
+              <div
+                className="notice"
+                style={{ marginBottom: '16px' }}
+              >
                 Academic simulation using fictional selections.
-                Nothing entered here is submitted to the database.
+                Registration and screening answers are not
+                submitted to the database.
               </div>
             )}
 
@@ -335,38 +415,57 @@ export default function RecordModal({
               disabled={busy}
               className="registration-fields"
             >
+
               {simulation ? (
                 donor ? (
-                  textField('name', 'Fictional donor name', {
-                    readOnly: true
-                  })
+                  textField(
+                    'name',
+                    'Fictional donor name',
+                    { readOnly: true }
+                  )
                 ) : (
                   <>
-                    {textField('requesterName', 'Fictional requester', {
-                      readOnly: true
-                    })}
+                    {textField(
+                      'requesterName',
+                      'Fictional requester',
+                      { readOnly: true }
+                    )}
 
-                    {textField('hospital', 'Fictional hospital', {
-                      readOnly: true
-                    })}
+                    {textField(
+                      'hospital',
+                      'Fictional hospital',
+                      { readOnly: true }
+                    )}
                   </>
                 )
               ) : donor ? (
-                textField('name', 'Full name', {
-                  minLength: 6,
-                  maxLength: 100
-                })
+                textField(
+                  'name',
+                  'Fictional donor name',
+                  {
+                    minLength: 6,
+                    maxLength: 100
+                  }
+                )
               ) : (
                 <>
-                  {textField('requesterName', 'Requester name', {
-                    minLength: 6,
-                    maxLength: 100
-                  })}
+                  {textField(
+                    'requesterName',
+                    'Fictional requester name',
+                    {
+                      minLength: 6,
+                      maxLength: 100
+                    }
+                  )}
 
-                  {textField('hospital', 'Hospital name', {
-                    minLength: 6,
-                    maxLength: 100
-                  })}
+                  {textField(
+                    'hospital',
+                    'Fictional hospital name',
+                    {
+                      minLength: 6,
+                      maxLength: 100
+                    }
+                  )}
                 </>
               )}
 
@@ -377,18 +476,34 @@ export default function RecordModal({
                     ? selectField(
                         'age',
                         'Fictional age',
-                        ['20', '25', '30', '35', '40', '45', '50']
+                        [
+                          '20',
+                          '25',
+                          '30',
+                          '35',
+                          '40',
+                          '45',
+                          '50'
+                        ]
                       )
-                    : textField('age', 'Age', {
+                    : textField(
+                        'age',
+                        'Fictional age',
+                        {
+                          type: 'number',
+                          min: 18,
+                          max: 100
+                        }
+                      )
+                  : textField(
+                      'units',
+                      'Units requested',
+                      {
                         type: 'number',
-                        min: 18,
+                        min: 1,
                         max: 100
-                      })
-                  : textField('units', 'Units requested', {
-                      type: 'number',
-                      min: 1,
-                      max: 100
-                    })
+                      }
+                    )
                 }
 
                 {selectField(
@@ -397,22 +512,36 @@ export default function RecordModal({
                   BLOOD_GROUPS
                 )}
 
-                {selectField('state', 'State', states, {
-                  onChange: e => selectState(e.target.value),
-                  disabled: !states.length
-                })}
+                {selectField(
+                  'state',
+                  'State',
+                  states,
+                  {
+                    onChange: e =>
+                      selectState(e.target.value),
 
-                {selectField('city', 'City', cities, {
-                  disabled:
-                    !form.state ||
-                    loadingCities ||
-                    !cities.length
-                })}
+                    disabled: !states.length
+                  }
+                )}
+
+                {selectField(
+                  'city',
+                  'City',
+                  cities,
+                  {
+                    disabled:
+                      !form.state ||
+                      loadingCities ||
+                      !cities.length
+                  }
+                )}
+
               </div>
 
               {donor ? (
                 <>
                   <label className="checkbox-field">
+
                     <input
                       type="checkbox"
                       checked={form.available}
@@ -423,33 +552,60 @@ export default function RecordModal({
                     />
 
                     Mark demo record as available
+
                   </label>
 
-                  {!simulation && (
-                    <details className="screening-section">
-                      <summary>Optional health screening</summary>
+                  <section
+                    className="screening-section"
+                    style={{ marginTop: '20px' }}
+                  >
+                    <div
+                      style={{
+                        padding: '16px',
+                        borderBottom: '1px solid var(--border)'
+                      }}
+                    >
+                      <h3>Basic health screening</h3>
 
-                      <div className="screening-content">
-                        <p className="text-muted">
-                          Fictional responses only. These fields
-                          do not determine medical eligibility.
-                        </p>
+                      <p
+                        className="text-muted"
+                        style={{ marginTop: '6px' }}
+                      >
+                        Optional screening questionnaire
+                      </p>
+                    </div>
 
-                        <label className="checkbox-field">
-                          <input
-                            type="checkbox"
-                            checked={screening.consentToShare}
-                            onChange={e => setScreening({
-                              ...initialScreening,
-                              consentToShare: e.target.checked
-                            })}
-                          />
+                    <div className="screening-content">
 
-                          Include fictional screening information
-                        </label>
+                      <p className="text-muted">
+                        Select fictional answers for the
+                        example donor. Do not enter your own
+                        medical information. Screening is
+                        optional and does not determine
+                        medical eligibility.
+                      </p>
 
-                        {screening.consentToShare &&
-                          screeningFields.map(([key, label]) => (
+                      <label
+                        className="checkbox-field"
+                        style={{ margin: '16px 0' }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={screening.consentToShare}
+                          onChange={e => setScreening({
+                            ...initialScreening,
+                            consentToShare: e.target.checked
+                          })}
+                        />
+
+                        Include fictional health screening
+                        information
+
+                      </label>
+
+                      {screening.consentToShare && (
+                        <>
+                          {screeningFields.map(([key, label]) => (
                             <label
                               key={key}
                               className="screening-question"
@@ -461,42 +617,78 @@ export default function RecordModal({
                                 value={String(screening[key])}
                                 onChange={e => setScreening(s => ({
                                   ...s,
-                                  [key]: e.target.value === 'null'
-                                    ? null
-                                    : e.target.value === 'true'
+
+                                  [key]:
+                                    e.target.value === 'null'
+                                      ? null
+                                      : e.target.value === 'true'
                                 }))}
                               >
                                 <option value="null">
                                   Prefer not to disclose
                                 </option>
 
-                                <option value="true">Yes</option>
-                                <option value="false">No</option>
+                                <option value="true">
+                                  Yes
+                                </option>
+
+                                <option value="false">
+                                  No
+                                </option>
                               </select>
+
                             </label>
-                          ))
-                        }
-                      </div>
-                    </details>
-                  )}
+                          ))}
+
+                          <div
+                            className="notice"
+                            style={{ marginTop: '16px' }}
+                          >
+                            Screening responses are illustrative
+                            and do not establish donor eligibility.
+                            Actual eligibility requires assessment
+                            by qualified healthcare professionals.
+                          </div>
+                        </>
+                      )}
+
+                      {!screening.consentToShare && (
+                        <p className="text-muted">
+                          You may skip this section and continue
+                          with the registration demonstration.
+                        </p>
+                      )}
+
+                    </div>
+                  </section>
                 </>
               ) : (
                 selectField(
                   'urgency',
                   'Urgency',
-                  ['Normal', 'Urgent', 'Critical']
+                  [
+                    'Normal',
+                    'Urgent',
+                    'Critical'
+                  ]
                 )
               )}
+
             </fieldset>
 
             {(error || locationError) && (
-              <div role="alert" className="form-error">
+              <div
+                role="alert"
+                className="form-error"
+              >
                 {error || locationError}
               </div>
             )}
+
           </div>
 
           <footer className="modal-footer">
+
             <button
               className="button button-secondary"
               type="button"
@@ -530,10 +722,14 @@ export default function RecordModal({
                   : donor
                     ? 'Register donor'
                     : 'Create request'}
+
             </button>
+
           </footer>
+
         </form>
       )}
+
     </dialog>
   )
 }
