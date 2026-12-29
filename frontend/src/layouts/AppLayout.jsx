@@ -34,19 +34,17 @@ import { useTheme } from '../hooks/useTheme'
 import { useRemote } from '../hooks/useRemote'
 import { get } from '../services/api'
 
-
 const roleNames = {
   donor: 'Donor Portal',
   hospital: 'Hospital Portal',
   admin: 'Administrator Portal'
 }
 
-
 const navigation = {
 
   donor: [
     ['Overview', '', LayoutDashboard],
-    ['Demo Profile', 'profile', UserCircle],
+    ['Profile & Registration', 'profile', UserCircle],
     ['Notifications', 'notifications', Bell],
     ['Organ Donation', 'organs', HeartPulse]
   ],
@@ -74,20 +72,15 @@ const navigation = {
   ]
 }
 
-
 const loadHealth = signal => get('/health', signal)
 
-
 export default function AppLayout() {
-
   const [open, setOpen] = useState(false)
 
   const { theme, setTheme } = useTheme()
-
   const health = useRemote(loadHealth)
 
   const { pathname } = useLocation()
-
   const { role = 'admin' } = useParams()
 
   const readOnly = health.data?.readOnly ?? true
@@ -126,7 +119,6 @@ export default function AppLayout() {
           'sidebar ' + (open ? 'sidebar-open' : '')
         }
       >
-
         <div className="sidebar-brand">
 
           <span className="brand-mark">
@@ -152,22 +144,16 @@ export default function AppLayout() {
           className="sidebar-nav"
           aria-label="Main navigation"
         >
-
           {nav.map(([name, path, Icon]) => (
-
             <NavLink
               key={path}
               to={path}
               end={path === base}
               onClick={() => setOpen(false)}
             >
-
               <Icon size={19} />
-
               {name}
-
             </NavLink>
-
           ))}
 
           <div
@@ -190,14 +176,12 @@ export default function AppLayout() {
         </nav>
 
         <div className="sidebar-footer">
-
           <ShieldCheck size={18} />
 
           <div>
             <strong>Academic prototype</strong>
             <small>Synthetic data only</small>
           </div>
-
         </div>
 
       </aside>
@@ -223,13 +207,11 @@ export default function AppLayout() {
           <div className="topbar-right">
 
             <span className="connection">
-
               <i className={health.data ? 'online' : ''} />
 
               {health.data
                 ? 'API connected'
                 : 'API unavailable'}
-
             </span>
 
             <NavLink
@@ -246,13 +228,11 @@ export default function AppLayout() {
               role="group"
               aria-label="Appearance"
             >
-
               {[
                 ['light', Sun],
                 ['dark', Moon],
                 ['system', Monitor]
               ].map(([t, Icon]) => (
-
                 <button
                   key={t}
                   className={theme === t ? 'active' : ''}
@@ -263,9 +243,7 @@ export default function AppLayout() {
                 >
                   <Icon size={17} />
                 </button>
-
               ))}
-
             </div>
 
           </div>
@@ -275,12 +253,11 @@ export default function AppLayout() {
         <main className="page-content">
 
           {readOnly && health.data && (
-
             <div className="notice">
-              Hosted read-only demo. Run locally to test
-              registration and status changes.
+              Hosted academic demo. Interactive registration
+              simulations are available, but database
+              modifications are disabled.
             </div>
-
           )}
 
           <Outlet context={{ readOnly, role }} />
