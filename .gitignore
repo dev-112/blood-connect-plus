@@ -1,4 +1,14 @@
-venv/
+# Local credentials and configuration
 .env
+.env.*
+!.env.example
+# Local Python and Node dependencies
+venv/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+node_modules/
+dist/
+.pytest_cache/
+# Local development files
+.DS_Store

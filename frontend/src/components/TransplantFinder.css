@@ -1,0 +1,137 @@
+.transplant-finder {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.transplant-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.transplant-heading > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.transplant-notice {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.transplant-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.transplant-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.transplant-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.transplant-results {
+  margin-top: 28px;
+}
+
+.transplant-results-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.transplant-centre {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.transplant-centre:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.transplant-centre-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transplant-centre-header svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.transplant-centre-header h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.transplant-centre-header small {
+  color: var(--text-muted);
+}
+
+.transplant-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.transplant-distance {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.transplant-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.capability {
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.capability.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+@media (max-width: 768px) {
+  .transplant-form {
+    grid-template-columns: 1fr;
+  }
+}
